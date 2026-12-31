@@ -1,0 +1,81 @@
+.wlr-button {
+  align-self: center;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--yt-spec-text-primary, #0f0f0f);
+  cursor: pointer;
+}
+
+.wlr-button:hover,
+.wlr-button:focus-visible {
+  background: var(--yt-spec-badge-chip-background, rgba(128, 128, 128, 0.2));
+}
+
+.wlr-button:disabled {
+  opacity: 0.4;
+  cursor: progress;
+}
+
+.wlr-button yt-icon {
+  pointer-events: none;
+}
+
+.wlr-check {
+  align-self: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0 8px;
+  cursor: pointer;
+}
+
+.wlr-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 2100;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 8px 20px;
+  border-radius: 28px;
+  background: var(--yt-spec-menu-background, #fff);
+  color: var(--yt-spec-text-primary, #0f0f0f);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+  font: 500 14px/20px Roboto, Arial, sans-serif;
+  white-space: nowrap;
+}
+
+.wlr-bar[hidden],
+.wlr-bar [hidden] {
+  display: none;
+}
+
+.wlr-bar button {
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--yt-spec-badge-chip-background, rgba(128, 128, 128, 0.2));
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.wlr-bar .wlr-remove {
+  background: #c00;
+  color: #fff;
+}
+
+/* Keep the native menu invisible while the extension uses it. */
+html.wlr-busy ytd-popup-container tp-yt-iron-dropdown {
+  opacity: 0 !important;
+}
